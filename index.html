@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">MyPortfolio</div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h1 class="section-title">About Me</h1>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Hi, I'm a Web Developer</h2>
+                    <p>I specialize in creating beautiful, responsive websites and web applications using modern technologies like HTML, CSS, and JavaScript.</p>
+                    <p>My passion is building user-friendly interfaces that work seamlessly across all devices.</p>
+                </div>
+                <div class="skills">
+                    <h3>My Skills</h3>
+                    <div class="skill-list">
+                        <span class="skill">HTML5</span>
+                        <span class="skill">CSS3</span>
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">Responsive Design</span>
+                        <span class="skill">LocalStorage</span>
+                        <span class="skill">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h1 class="section-title">My Projects</h1>
+            
+            <!-- Project Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="todo">To-Do List App</button>
+                <button class="tab-button" data-tab="products">Product Catalog</button>
+            </div>
+
+            <!-- To-Do List Project -->
+            <div id="todo" class="tab-content active">
+                <div class="project-info">
+                    <h2>📝 To-Do List & Note-Taking App</h2>
+                    <p><strong>Features:</strong> Add, Edit, Delete tasks with LocalStorage persistence</p>
+                </div>
+
+                <div class="todo-container">
+                    <div class="input-area">
+                        <input type="text" id="todoInput" placeholder="Enter a new task..." />
+                        <button id="addBtn">Add Task</button>
+                    </div>
+
+                    <div class="filters">
+                        <button class="filter-button active" data-filter="all">All</button>
+                        <button class="filter-button" data-filter="active">Active</button>
+                        <button class="filter-button" data-filter="completed">Completed</button>
+                    </div>
+
+                    <ul id="todoList" class="todo-list"></ul>
+
+                    <div class="todo-footer">
+                        <span id="taskCount">0 tasks</span>
+                        <button id="clearCompleted">Clear Completed</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Listing Project -->
+            <div id="products" class="tab-content">
+                <div class="project-info">
+                    <h2>🛍️ Product Listing Page</h2>
+                    <p><strong>Features:</strong> Filter by category & price, Sort by name, price & rating</p>
+                </div>
+
+                <div class="products-container">
+                    <div class="filters-panel">
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <select id="categorySelect">
+                                <option value="all">All Categories</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="books">Books</option>
+                                <option value="home">Home</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Sort By:</label>
+                            <select id="sortSelect">
+                                <option value="default">Default</option>
+                                <option value="name-asc">Name (A-Z)</option>
+                                <option value="name-desc">Name (Z-A)</option>
+                                <option value="price-low">Price (Low to High)</option>
+                                <option value="price-high">Price (High to Low)</option>
+                                <option value="rating">Rating (High to Low)</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Max Price: $<span id="priceValue">1000</span></label>
+                            <input type="range" id="priceRange" min="0" max="1000" value="1000" />
+                        </div>
+                    </div>
+
+                    <div id="productGrid" class="product-grid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h1 class="section-title">Contact Me</h1>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>I'd love to hear about your project. Let's work together!</p>
+                    
+                    <div class="info-item">
+                        <strong>📧 Email:</strong> your.email@example.com
+                    </div>
+                    <div class="info-item">
+                        <strong>📱 Phone:</strong> +1 (555) 123-4567
+                    </div>
+                    <div class="info-item">
+                        <strong>📍 Location:</strong> Your City, Country
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 MyPortfolio. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
